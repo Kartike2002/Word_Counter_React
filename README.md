@@ -1,12 +1,61 @@
-# React + Vite
+# Count Words (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Small React app that counts characters (excluding whitespace) and sentences from user input.
 
-Currently, two official plugins are available:
+## Features
+- Live character count (whitespace excluded)  
+- Live sentence count (splits on `.`, `?`, `!`)  
+- Clear/Delete button to reset input  
+- Built with Vite, React, optional Tailwind CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Quick start
+1. Install:
+```bash
+npm install
+```
+2. Dev server:
+```bash
+npm run dev
+```
+3. Build:
+```bash
+npm run build
+```
+4. Lint (if configured):
+```bash
+npm run lint
+```
 
-## Expanding the ESLint configuration
+## Important files
+- src/App.jsx — main UI and counting logic  
+- src/App.css — app styles (if using Tailwind, ensure proper directives)  
+- src/main.jsx — React bootstrap  
+- package.json — scripts & deps  
+- tailwind.config.js — Tailwind purge/paths (if using Tailwind)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tailwind / CSS notes (quick fixes)
+- If not using Tailwind: add to src/App.css:
+```css
+body {
+  margin: 0;
+  padding: 0;
+}
+```
+- If using Tailwind, in src/App.css:
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply m-0 p-0;
+}
+```
+Make sure src/App.css is imported in src/main.jsx or src/index.js and restart the dev server after changes. Confirm tailwind.config.js includes "src/**/*.{js,jsx,ts,tsx}".
+
+## Where to edit
+- Change counting logic: src/App.jsx  
+- Change styling: src/App.css
+
+## License
+Project files are under your repository license.
